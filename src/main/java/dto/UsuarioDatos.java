@@ -18,6 +18,14 @@ public record UsuarioDatos(String nombre, String apellidos, String telefono, Str
             throw new IllegalArgumentException( "La edad debe estar entre 0 y 150." );
         }
         
+        if ( telefono.length() != 10 ) {
+            throw new IllegalArgumentException( "El teléfono debe tener 10 dígitos." );
+        }
+        
+        if ( !correo.matches( "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$" ) ) {
+            throw new IllegalArgumentException( "El correo electrónico no es válido." );
+        }
+        
         nombre = nombre.trim();
         apellidos = apellidos.trim();
         telefono = telefono.trim();

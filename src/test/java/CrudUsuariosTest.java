@@ -15,10 +15,10 @@ public class CrudUsuariosTest {
         UsuarioService service = new UsuarioService( new UsuarioMemoriaDao() );
         UsuariosEjemplo.cargar( service );
         comprobar( service.listar().size() == 2 );
-        UsuarioDatos datos = new UsuarioDatos( "María", "López", "123", "maria@example.com", 30 );
+        UsuarioDatos datos = new UsuarioDatos( "María", "López", "1234567890", "maria@example.com", 30 );
         Usuario creado = service.crear( datos );
         comprobar( service.buscar( creado.id() ).orElseThrow().nombre().equals( "María" ) );
-        UsuarioDatos editado = new UsuarioDatos( "Rosa", "López", "456", "rosa@example.com", 31 );
+        UsuarioDatos editado = new UsuarioDatos( "Rosa", "López", "1234567891", "rosa@example.com.mx.gob", 31 );
         comprobar( service.editar( creado.id(), editado ).orElseThrow().id().equals( creado.id() ) );
         comprobar( service.buscar( creado.id() ).orElseThrow().nombre().equals( "Rosa" ) );
         comprobar( service.listar().size() == 3 );
