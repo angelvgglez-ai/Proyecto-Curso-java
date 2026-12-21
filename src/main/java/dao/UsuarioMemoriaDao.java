@@ -7,7 +7,7 @@ import java.util.UUID;
 import model.Usuario;
 
 public class UsuarioMemoriaDao implements UsuarioDao {
-    private final List<Usuario> usuarios = new ArrayList<>();
+    private static final List<Usuario> usuarios = new ArrayList<>();
 
     @Override
     public List<Usuario> listar() {

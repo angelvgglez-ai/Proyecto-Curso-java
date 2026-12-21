@@ -34,6 +34,7 @@ public class UsuarioService {
         }
         Usuario usuario = convertir( id, datos );
         dao.guardar( usuario );
+        
         return Optional.of( usuario );
     }
 

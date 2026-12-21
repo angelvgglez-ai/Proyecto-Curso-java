@@ -8,5 +8,6 @@ import controller.CrudUsuarios;
 public class Main {
     public static void main( String[] args ) {
         new CrudUsuarios().run();
+        new CrudUsuarios().run();
     }
 }

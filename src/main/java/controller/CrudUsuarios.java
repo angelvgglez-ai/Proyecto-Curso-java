@@ -18,18 +18,23 @@ import java.util.UUID;
  * @author Jesus V. G. on 20-12-2026
  */
 public class CrudUsuarios {
-    private static final Logger         logger = LogManager.getLogger( CrudUsuarios.class );
-    private final        UsuarioService service;
-    private final        Scanner        scanner;
+    private static final Logger logger = LogManager.getLogger( CrudUsuarios.class );
+    
+    private static final UsuarioService service = new UsuarioService( new UsuarioMemoriaDao() );
+    
+    private final Scanner scanner;
+    
+    static {
+        UsuariosEjemplo.cargar( service );
+    }
     
     public CrudUsuarios() {
-        this.service = new UsuarioService( new UsuarioMemoriaDao() );
         this.scanner = new Scanner( System.in );
-        UsuariosEjemplo.cargar( service );
     }
     
     public void run() {
         logger.info( "Ejecutando CrudUsuarios" );
+        
         try {
             init();
         } catch ( NoSuchElementException e ) {
@@ -52,6 +57,7 @@ public class CrudUsuarios {
                 
                 if ( action == null ) {
                     System.out.println( "Opción inválida." );
+                    
                     continue;
                 }
                 
@@ -62,6 +68,7 @@ public class CrudUsuarios {
                     case DELETE -> eliminar();
                     case EXIT -> {
                         System.out.println( "Hasta luego." );
+                        
                         return;
                     }
                 }
@@ -104,6 +111,7 @@ public class CrudUsuarios {
         
         if ( service.buscar( id ).isEmpty() ) {
             System.out.println( "Usuario no encontrado." );
+            
             return;
         }
         
@@ -114,6 +122,7 @@ public class CrudUsuarios {
     
     private void eliminar() {
         UUID id = UUID.fromString( leer( "UUID del usuario: " ) );
+        
         if ( service.eliminar( id ) ) {
             System.out.println( "Usuario eliminado." );
             logger.info( "Usuario eliminado: {}", id );
@@ -128,11 +137,13 @@ public class CrudUsuarios {
         String telefono  = leer( "Teléfono: " );
         String correo    = leer( "Correo: " );
         int    edad      = Integer.parseInt( leer( "Edad: " ) );
+        
         return new UsuarioDatos( nombre, apellidos, telefono, correo, edad );
     }
     
     private String leer( String mensaje ) {
         System.out.print( mensaje );
+        
         return scanner.nextLine().trim();
     }
 }
